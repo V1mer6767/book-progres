@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мій читацький трекер</title>
+  <meta name="theme-color" content="#6d5efc" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Читацький трекер</h1>
+        <p class="subtitle">Додавай книги та відмічай, скільки сторінок прочитано ✨</p>
+      </div>
+      <button id="btnExport" class="btn ghost" title="Експорт даних">Експорт</button>
+    </header>
+
+    <section class="card">
+      <h2>Додати книгу</h2>
+      <form id="addBookForm" class="grid">
+        <label class="field">
+          <span>Назва книги</span>
+          <input id="bookTitle" type="text" placeholder="Напр. Гаррі Поттер" required maxlength="80" />
+        </label>
+
+        <label class="field">
+          <span>Всього сторінок</span>
+          <input id="bookTotal" type="number" placeholder="Напр. 320" required min="1" max="20000" />
+        </label>
+
+        <button class="btn primary" type="submit">Додати</button>
+      </form>
+      <p class="hint">Порада: можна додати кілька книг і вести прогрес для кожної.</p>
+    </section>
+
+    <section class="card">
+      <div class="row space">
+        <h2>Мої книги</h2>
+        <input id="search" class="search" type="search" placeholder="Пошук…" />
+      </div>
+
+      <div id="booksList" class="books"></div>
+
+      <div id="emptyState" class="empty hidden">
+        <div class="emptyIcon">📚</div>
+        <div>
+          <h3>Поки що порожньо</h3>
+          <p>Додай першу книгу зверху — і почнемо рахувати прогрес.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Працює офлайн • Дані зберігаються на цьому пристрої</span>
+      <button id="btnResetAll" class="btn danger ghost">Скинути все</button>
+    </footer>
+  </div>
+
+  <dialog id="editDialog" class="dialog">
+    <form method="dialog" class="dialogBody" id="editForm">
+      <h3>Оновити прогрес</h3>
+      <p id="editBookName" class="dialogSub"></p>
+
+      <div class="grid">
+        <label class="field">
+          <span>Додати прочитані сторінки</span>
+          <input id="pagesToAdd" type="number" min="1" max="20000" placeholder="Напр. 15" required />
+        </label>
+
+        <button class="btn primary" value="ok">Додати</button>
+        <button class="btn ghost" value="cancel">Скасувати</button>
+      </div>
+
+      <div class="row space mt">
+        <button id="btnSetExact" class="btn ghost" type="button" title="Встановити точне значення">Встановити точно…</button>
+        <button id="btnRemoveBook" class="btn danger ghost" type="button">Видалити книгу</button>
+      </div>
+
+      <div id="exactBox" class="exact hidden">
+        <label class="field">
+          <span>Прочитано всього (точно)</span>
+          <input id="pagesExact" type="number" min="0" max="20000" placeholder="Напр. 120" />
+        </label>
+        <button id="btnApplyExact" class="btn" type="button">Застосувати</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
